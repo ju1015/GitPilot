@@ -1,0 +1,21 @@
+# Routing Implementation Walkthrough
+
+We have successfully migrated the application to a production-ready routing architecture using `react-router-dom` (`createBrowserRouter`).
+
+## Architecture Changes
+We introduced a scalable folder structure under `src/`:
+- **[layouts/RootLayout.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/layouts/RootLayout.jsx)**: A base layout component that wraps all page content. It contains an `<Outlet />` element indicating where the child routes will be rendered. This is where global components like Navbars or Footers would reside.
+- **[pages/Home.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/pages/Home.jsx)**: Extracted the elegant form from the old [App.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/App.jsx) and created our primary landing page.
+- **[pages/NotFound.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/pages/NotFound.jsx)**: Created a beautiful generic 404 page featuring a gradient text error message and a "Go back home" button to catch undefined routes gracefully.
+- **[router.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/router.jsx)**: Centralized the route definitions. It is now trivial to add new paths by appending simple configuration objects to the router array.
+
+```javascript
+// src/router.jsx snippet: adding a route is as simple as:
+{
+  path: "about",
+  element: <AboutPage />,
+}
+```
+
+## Flow Verification
+The application mounts cleanly through [main.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/main.jsx) which now provides the routing context. Navigating to the index (`/`) displays the Home page form, and navigating to an undefined path (like `/doesnotexist`) neatly serves the NotFound page without throwing console errors.

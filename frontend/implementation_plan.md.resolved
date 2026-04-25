@@ -1,0 +1,53 @@
+# Production-Ready Routing Setup
+
+This plan details how we will introduce a production-ready routing architecture to the Vite + React frontend to make adding and changing routes seamless. We will use the modern `createBrowserRouter` API from `react-router-dom` which supports data loading, error boundaries, and nested layouts natively.
+
+## Proposed Changes
+
+We will introduce a scalable folder structure.
+
+### Dependency Management
+- Run `npm install react-router-dom` to add the core routing library.
+
+---
+
+### Folder Architecture & Layouts
+We will introduce `pages` and `layouts` directories to separate page-level components from structural wrappers.
+
+#### [NEW] `src/layouts/RootLayout.jsx`
+- Creates a base layout component.
+- Contains common elements (e.g., a Navbar or Footer, if needed).
+- Includes an `<Outlet />` where child routes (pages) will be rendered.
+
+#### [NEW] `src/pages/Home.jsx`
+- We will extract the current welcome form from [src/App.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/App.jsx) and place it here as the main landing page.
+
+#### [NEW] `src/pages/NotFound.jsx`
+- A generic 404 error page to catch undefined routes.
+
+---
+
+### Router Configuration
+
+#### [NEW] `src/router.jsx`
+- Centralized route configuration using `createBrowserRouter`.
+- Defines the `RootLayout` as the parent route.
+- Maps the index route (`/`) to `Home.jsx`.
+- Maps the catch-all route (`*`) to `NotFound.jsx`.
+- Makes it extremely easy to add new routes by just appending objects to the routing array.
+
+#### [MODIFY] [src/main.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/main.jsx)
+- Replaces the existing `<App />` render with `<RouterProvider router={router} />` imported from `react-router-dom` and `src/router.jsx`.
+
+#### [DELETE] [src/App.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/App.jsx)
+- [App.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/App.jsx) is no longer needed as the routing entry point ([main.jsx](file:///c:/Users/Rupayan/Desktop/GitPilot/frontend/src/main.jsx)) and router config (`router.jsx`) will handle the root rendering, and its UI content will live in `Home.jsx`.
+
+## Verification Plan
+
+### Automated Tests
+- N/A - Not setting up a test runner currently, but the structure supports easy testing.
+
+### Manual Verification
+1. I will run the dev server (`npm run dev`).
+2. Verify that the root URL (`http://localhost:5173/` or equivalent) loads the elegant form we just built (now served from `Home.jsx`).
+3. Manually type in a non-existent URL (e.g., `/random-path`) in the browser to ensure the `NotFound.jsx` page is rendered instead.
